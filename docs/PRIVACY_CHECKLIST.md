@@ -12,3 +12,13 @@
 Esta fase no incorporó imágenes, documentos, certificados, contenido profesional ni datos de
 estudiantes. Los únicos canales publicados son el correo y LinkedIn expresamente confirmados para la
 página temporal.
+
+## Fase 3
+
+- Las clases de privacidad T1–T5 forman parte del modelo tipado.
+- T5 queda bloqueada siempre.
+- T3 y T4 quedan bloqueadas sin tratamiento aplicado, aprobado y permiso aprobado.
+- Toda imagen futura debe llegar sin metadatos personales y contar con aprobación individual.
+- Los originales permanecen fuera del repositorio.
+- Está prohibido incorporar certificados o documentos sensibles.
+- Ninguna imagen real se incorporó durante esta fase.
