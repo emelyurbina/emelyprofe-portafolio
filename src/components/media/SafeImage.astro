@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { PublicImageData } from '../../types/media';
+import FigureCaption from './FigureCaption.astro';
+
+interface Props {
+  image: PublicImageData<ImageMetadata>;
+  class?: string;
+}
+
+const { image, class: className } = Astro.props;
+const informative = !image.decorative;
+
+if (image.decorative && image.alt !== '') {
+  throw new Error('Una imagen decorativa debe declarar alt vacío de forma explícita.');
+}
+if (informative && (!image.alt.trim() || !image.caption.trim())) {
+  throw new Error('Una imagen informativa requiere alt y pie visibles.');
+}
+if (image.fetchPriority === 'high' && (image.purpose !== 'cover' || image.loading !== 'eager')) {
+  throw new Error('La prioridad alta sólo se admite en una portada autorizada con carga eager.');
+}
+---
+
+<figure class:list={['safe-image', className, { 'safe-image--decorative': image.decorative }]}>
+  <Image
+    src={image.src}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    widths={[image.width]}
+    sizes={image.sizes}
+    loading={image.loading ?? 'lazy'}
+    fetchpriority={image.fetchPriority ?? 'auto'}
+  />
+  {informative && <FigureCaption caption={image.caption} credit={image.credit} />}
+</figure>

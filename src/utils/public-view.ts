@@ -15,6 +15,8 @@ const INTERNAL_FIELDS = new Set([
   'treatmentApplied',
   'treatmentApproved',
   'metadataStripped',
+  'creditId',
+  'svgSanitized',
 ]);
 
 type InternalField =
@@ -31,7 +33,9 @@ type InternalField =
   | 'treatment'
   | 'treatmentApplied'
   | 'treatmentApproved'
-  | 'metadataStripped';
+  | 'metadataStripped'
+  | 'creditId'
+  | 'svgSanitized';
 
 export type PublicView<T> = T extends readonly (infer Item)[]
   ? PublicView<Item>[]

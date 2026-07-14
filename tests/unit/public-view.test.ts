@@ -36,4 +36,25 @@ describe('vista pública', () => {
     const pending = { ...editorialObject, claims: [{ ...editorialObject.claims[0], status: 'pending' as const }] };
     expect(() => toPublicView(pending)).toThrow(/pending/);
   });
+
+  it('elimina campos internos propios de imágenes', () => {
+    const image = {
+      title: 'Imagen ficticia',
+      creditId: 'CREDIT-TEST-01',
+      privacyClass: 'T1',
+      treatment: 'none',
+      treatmentApplied: false,
+      treatmentApproved: false,
+      permissionStatus: 'not-required',
+      metadataStripped: true,
+      svgSanitized: true,
+      publicationApproved: true,
+      sourceRefs: ['SRC-TEST-01'],
+      reviewedAt: '2026-01-15T12:00:00Z',
+    };
+    const serialized = JSON.stringify(toPublicView(image));
+    for (const field of [
+      'creditId', 'privacyClass', 'treatment', 'permissionStatus', 'metadataStripped', 'svgSanitized',
+    ]) expect(serialized).not.toContain(field);
+  });
 });

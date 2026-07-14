@@ -18,5 +18,11 @@ Cloudflare Pages, sin conexión del subdominio y sin despliegue autorizado.
 
 ## Estado después de la Fase 5
 
-Los componentes editoriales solo forman parte del build local. El sitio continúa sin Cloudflare Pages,
+Los componentes editoriales sólo forman parte del build local. El sitio continúa sin Cloudflare Pages,
 sin conexión del subdominio y sin despliegue autorizado.
+
+## Estado después de la Fase 6
+
+El flujo de imágenes protegidas sólo forma parte del build estático local. No existe adaptador SSR,
+función servidor, proyecto Cloudflare ni conexión con `portafolio.emelyprofe.cl`. La incorporación de
+activos reales y cualquier despliegue permanecen fuera del alcance autorizado.

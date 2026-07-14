@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { PublicImageData } from '../../types/media';
+import SafeImage from './SafeImage.astro';
+
+interface Props {
+  images: readonly PublicImageData<ImageMetadata>[];
+  title: string;
+  emptyMessage?: string;
+}
+
+const {
+  images,
+  title,
+  emptyMessage = 'Galería en preparación. No hay imágenes públicas aprobadas.',
+} = Astro.props;
+
+if (images.length > 4) throw new Error('La galería admite un máximo de cuatro imágenes aprobadas.');
+const headingId = `gallery-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'media'}`;
+---
+
+<section class="media-gallery" aria-labelledby={headingId}>
+  <h2 id={headingId}>{title}</h2>
+  {images.length === 0 ? (
+    <p class="media-gallery__empty" role="status">{emptyMessage}</p>
+  ) : (
+    <div class="media-gallery__grid">
+      {images.map((image) => <SafeImage image={image} />)}
+    </div>
+  )}
+</section>

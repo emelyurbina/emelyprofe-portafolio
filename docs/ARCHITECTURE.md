@@ -32,3 +32,21 @@ contenido sigue marcado como temporal, sin datos editoriales reales y sin JavaSc
 La quinta fase incorporó once componentes editoriales reutilizables con contratos de props públicas.
 Los componentes no aceptan trazabilidad interna y se integraron temporalmente en portada, índice,
 fichas y contacto mediante marcadores neutros. No se implementaron imágenes, galerías ni activos.
+
+## Fase 6
+
+La sexta fase incorpora un flujo de imágenes preparado, pero vacío:
+
+- `src/assets/images/approved/` es la única raíz autorizada para futuros activos.
+- Cada proyecto dispone de carpetas `cover` y `gallery`; `shared/portrait` queda reservado para un
+  retrato compartido que requerirá aprobación posterior.
+- `src/data/image-assets.json` es el manifiesto validado y permanece vacío.
+- `SafeImage.astro` acepta sólo un DTO público cuya fuente es `ImageMetadata`, es decir, una importación
+  local resuelta por Astro, no una ruta arbitraria.
+- `Gallery.astro` muestra de cero a cuatro imágenes en una grilla accesible, sin carrusel, lightbox ni
+  JavaScript cliente.
+- El modelo interno se valida antes de transformarse mediante `sanitizePublicImageData`; el DTO público
+  no expone trazabilidad, permisos ni decisiones de privacidad.
+
+No se incorporaron imágenes reales, documentos, videos ni contenido profesional. La salida sigue siendo
+estática y no hay adaptadores, funciones servidor ni integración con Cloudflare.

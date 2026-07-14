@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import ProjectCard from '../../components/content/ProjectCard.astro';
+import Gallery from '../../components/media/Gallery.astro';
 import { projectRoutes } from '../../data/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
@@ -36,5 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
       <p class="notice">Aviso: estas fichas no contienen todavía textos profesionales ni evidencias.</p>
     </section>
+
+    <Gallery
+      images={[]}
+      title="Galería protegida"
+      emptyMessage="La galería se habilitará únicamente cuando existan imágenes revisadas y aprobadas."
+    />
   </div>
 </BaseLayout>
