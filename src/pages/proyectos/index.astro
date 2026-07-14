@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import ProjectCard from '../../components/content/ProjectCard.astro';
 import { projectRoutes } from '../../data/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
@@ -23,13 +24,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <section class="route-section" aria-labelledby="fichas-title">
       <h2 id="fichas-title">Fichas temporales disponibles</h2>
       <div class="card-grid card-grid--routes">
-        {projectRoutes.map((project, index) => (
-          <article class="card route-card flow">
-            <span class="card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.title}</h3>
-            <p>{project.summary}</p>
-            <a class="route-card__link" href={project.href}>Visitar ruta temporal</a>
-          </article>
+        {projectRoutes.map((project) => (
+          <ProjectCard
+            title={project.title}
+            summary={project.summary}
+            tags={['Ficha temporal']}
+            href={project.href}
+            ctaLabel="Visitar ruta temporal"
+          />
         ))}
       </div>
       <p class="notice">Aviso: estas fichas no contienen todavía textos profesionales ni evidencias.</p>

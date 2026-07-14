@@ -1,0 +1,18 @@
+---
+interface Props {
+  evidenceType: string;
+  label: string;
+  href: string;
+  description?: string;
+  statusText: string;
+}
+
+const { evidenceType, label, href, description, statusText } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+---
+
+<article class="evidence-link flow">
+  <p class="evidence-link__meta">{evidenceType} · Estado: {statusText}</p>
+  <h3><a href={href}>{label}{isExternal && <span> (sitio externo)</span>}</a></h3>
+  {description && <p>{description}</p>}
+</article>

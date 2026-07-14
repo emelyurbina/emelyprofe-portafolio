@@ -1,0 +1,30 @@
+---
+export interface TimelineItem {
+  dateLabel: string;
+  title: string;
+  summary: string;
+  category?: string;
+}
+
+interface Props {
+  title: string;
+  items: readonly TimelineItem[];
+  headingId?: string;
+}
+
+const { title, items, headingId = 'timeline-title' } = Astro.props;
+---
+
+<section class="editorial-block" aria-labelledby={headingId}>
+  <h2 id={headingId}>{title}</h2>
+  <ol class="timeline">
+    {items.map((item) => (
+      <li class="timeline__item">
+        <p class="timeline__date">{item.dateLabel}</p>
+        <h3>{item.title}</h3>
+        {item.category && <p class="timeline__category">Categoría: {item.category}</p>}
+        <p>{item.summary}</p>
+      </li>
+    ))}
+  </ol>
+</section>

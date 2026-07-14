@@ -1,0 +1,46 @@
+---
+export interface HeroAction {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  primaryAction?: HeroAction;
+  secondaryAction?: HeroAction;
+  visualLabel?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  primaryAction,
+  secondaryAction,
+  visualLabel,
+  headingLevel = 'h1',
+} = Astro.props;
+const Heading = headingLevel;
+---
+
+<section class="editorial-hero">
+  <div class="container">
+    <div class:list={['hero__panel', { 'hero__panel--with-visual': visualLabel }]}>
+      <div class="hero__content flow">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <Heading>{title}</Heading>
+        <p class="hero__lead">{lead}</p>
+        {(primaryAction || secondaryAction) && (
+          <div class="button-row">
+            {primaryAction && <a class="button button--primary" href={primaryAction.href}>{primaryAction.label}</a>}
+            {secondaryAction && <a class="button button--secondary" href={secondaryAction.href}>{secondaryAction.label}</a>}
+          </div>
+        )}
+      </div>
+      {visualLabel && <div class="editorial-visual" aria-label={visualLabel}>{visualLabel}</div>}
+    </div>
+  </div>
+</section>

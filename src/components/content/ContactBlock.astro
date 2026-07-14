@@ -1,0 +1,37 @@
+---
+export interface ContactLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  email: string;
+  linkedIn: string;
+  otherLinks?: readonly ContactLink[];
+  showNoFormNotice?: boolean;
+  headingId?: string;
+  title?: string;
+}
+
+const {
+  email,
+  linkedIn,
+  otherLinks = [],
+  showNoFormNotice = true,
+  headingId = 'contact-block-title',
+  title = 'Canales de contacto',
+} = Astro.props;
+---
+
+<section class="contact-panel contact-block" aria-labelledby={headingId}>
+  <div class="flow" style="--flow-space: var(--space-3)">
+    <p class="eyebrow">Contacto</p>
+    <h2 id={headingId}>{title}</h2>
+    {showNoFormNotice && <p>No se utiliza formulario en esta etapa.</p>}
+  </div>
+  <ul class="contact-links">
+    <li><a href={`mailto:${email}`}>{email}</a></li>
+    <li><a href={linkedIn}>Perfil de LinkedIn</a></li>
+    {otherLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+  </ul>
+</section>

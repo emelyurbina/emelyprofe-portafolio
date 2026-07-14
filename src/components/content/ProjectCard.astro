@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  tags?: readonly string[];
+  href: string;
+  ctaLabel?: string;
+  statusText?: string;
+}
+
+const {
+  title,
+  summary,
+  tags = [],
+  href,
+  ctaLabel = 'Abrir ficha',
+  statusText = 'Contenido temporal',
+} = Astro.props;
+---
+
+<article class="card project-card flow">
+  <p class="project-card__status">{statusText}</p>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {tags.length > 0 && (
+    <ul class="tag-list" aria-label="Etiquetas temporales">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  )}
+  <a class="route-card__link" href={href}>{ctaLabel}</a>
+</article>

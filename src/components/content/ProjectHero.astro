@@ -1,0 +1,44 @@
+---
+export interface PublicMetadata {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  metadata?: readonly PublicMetadata[];
+  statusText?: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  description,
+  metadata = [],
+  statusText = 'Contenido temporal · No publicable',
+  backHref = '/proyectos/',
+  backLabel = 'Volver al índice de proyectos',
+} = Astro.props;
+---
+
+<div class="project-hero">
+  <slot name="breadcrumbs" />
+  <header class="page-header project-hero__header flow">
+    <p class="eyebrow">{statusText}</p>
+    <h1>{title}</h1>
+    <p class="page-lead">{description}</p>
+    {metadata.length > 0 && (
+      <dl class="public-metadata">
+        {metadata.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <a href={backHref}>{backLabel}</a>
+  </header>
+</div>

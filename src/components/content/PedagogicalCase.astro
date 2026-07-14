@@ -1,0 +1,53 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+  yearLabel?: string;
+  courseOrAudience?: string;
+  institution?: string;
+  problem?: string;
+  role?: string;
+  actions?: readonly string[];
+  results?: readonly string[];
+  evidenceLabels?: readonly string[];
+}
+
+const {
+  id,
+  title,
+  summary,
+  yearLabel,
+  courseOrAudience,
+  institution,
+  problem,
+  role,
+  actions = [],
+  results = [],
+  evidenceLabels = [],
+} = Astro.props;
+const headingId = `${id}-title`;
+const metadata = [
+  { label: 'Fecha', value: yearLabel },
+  { label: 'Contexto', value: courseOrAudience },
+  { label: 'Institución', value: institution },
+].filter((item): item is { label: string; value: string } => Boolean(item.value));
+---
+
+<section class="pedagogical-case flow" id={id} aria-labelledby={headingId}>
+  <h2 id={headingId}>{title}</h2>
+  <p>{summary}</p>
+  {metadata.length > 0 && (
+    <dl class="public-metadata public-metadata--compact">
+      {metadata.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+    </dl>
+  )}
+  {problem && <div><h3>Problema</h3><p>{problem}</p></div>}
+  {role && <div><h3>Rol</h3><p>{role}</p></div>}
+  {actions.length > 0 && <div><h3>Acciones</h3><ul>{actions.map((item) => <li>{item}</li>)}</ul></div>}
+  {results.length > 0 && <div><h3>Resultados</h3><ul>{results.map((item) => <li>{item}</li>)}</ul></div>}
+  {evidenceLabels.length > 0 && (
+    <div><h3>Evidencias</h3><ul>{evidenceLabels.map((item) => <li>{item}</li>)}</ul></div>
+  )}
+  <a class="anchor-copy" href={`#${id}`}>Enlace a esta sección</a>
+</section>

@@ -1,47 +1,41 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBlock from '../components/content/ContactBlock.astro';
+import Hero from '../components/content/Hero.astro';
+import ProjectCard from '../components/content/ProjectCard.astro';
 import { projectRoutes } from '../data/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="Portafolio en preparación · Émely Urbina"
-  description="Portada temporal para validar la arquitectura de rutas del portafolio."
+  description="Portada temporal para validar componentes editoriales y rutas del portafolio."
 >
-  <section class="hero">
-    <div class="container">
-      <div class="hero__panel">
-        <div class="hero__content flow">
-          <p class="eyebrow">Arquitectura multipágina temporal</p>
-          <h1>Portafolio en preparación.</h1>
-          <p class="hero__lead">
-            No se han incorporado todavía textos profesionales, proyectos redactados ni evidencias. Esta
-            portada permite comprobar la navegación antes de integrar contenido aprobado.
-          </p>
-          <div class="button-row">
-            <a class="button button--primary" href="/proyectos/">Explorar rutas de proyectos</a>
-            <a class="button button--secondary" href="/contacto/">Ver contacto</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <Hero
+    eyebrow="Componentes editoriales temporales"
+    title="Portafolio en preparación."
+    lead="No se han incorporado todavía textos profesionales, proyectos redactados ni evidencias. Esta portada valida componentes con marcadores neutros."
+    primaryAction={{ href: '/proyectos/', label: 'Explorar rutas de proyectos' }}
+    secondaryAction={{ href: '/contacto/', label: 'Ver contacto' }}
+    visualLabel="Bloque visual temporal sin imagen"
+  />
 
   <section class="section" aria-labelledby="ejes-title">
     <div class="container">
       <div class="section-heading flow">
         <p class="eyebrow">Rutas habilitadas</p>
         <h2 id="ejes-title">Cuatro ejes con contenido temporal</h2>
-        <p>Las fichas están disponibles solo para validar su estructura, sus enlaces y su orden.</p>
+        <p>Las fichas están disponibles solo para validar componentes, estructura, enlaces y orden.</p>
       </div>
 
       <div class="card-grid card-grid--routes">
-        {projectRoutes.map((project, index) => (
-          <article class="card route-card flow">
-            <span class="card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.title}</h3>
-            <p>Contenido en preparación. Esta ficha será completada en una fase posterior.</p>
-            <a class="route-card__link" href={project.href}>Abrir ficha temporal</a>
-          </article>
+        {projectRoutes.map((project) => (
+          <ProjectCard
+            title={project.title}
+            summary="Contenido en preparación. Esta ficha será completada en una fase posterior."
+            tags={['Estructura temporal', 'Sin evidencias']}
+            href={project.href}
+            ctaLabel="Abrir ficha temporal"
+          />
         ))}
       </div>
     </div>
@@ -58,19 +52,13 @@ import { projectRoutes } from '../data/routes';
     </div>
   </section>
 
-  <section class="section" aria-labelledby="contacto-portada-title">
+  <section class="section">
     <div class="container">
-      <div class="contact-panel">
-        <div class="flow" style="--flow-space: var(--space-3)">
-          <p class="eyebrow">Contacto básico</p>
-          <h2 id="contacto-portada-title">Canales confirmados</h2>
-          <p>El sitio continúa en preparación.</p>
-        </div>
-        <ul class="contact-links">
-          <li><a href="mailto:emelyprofe2026@gmail.com">emelyprofe2026@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/emely-docente">Perfil de LinkedIn</a></li>
-        </ul>
-      </div>
+      <ContactBlock
+        email="emelyprofe2026@gmail.com"
+        linkedIn="https://www.linkedin.com/in/emely-docente"
+        title="Canales confirmados"
+      />
     </div>
   </section>
 </BaseLayout>

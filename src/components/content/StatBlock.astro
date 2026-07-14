@@ -1,0 +1,18 @@
+---
+interface Props {
+  value: string;
+  unit: string;
+  context: string;
+  asOf: string;
+  qualifier?: string;
+}
+
+const { value, unit, context, asOf, qualifier } = Astro.props;
+---
+
+<article class="stat-block" aria-label={`${value} ${unit}: ${context}`}>
+  <p class="stat-block__value"><span>{value}</span> {unit}</p>
+  <p>{context}</p>
+  <p class="stat-block__meta">Fecha de corte: {asOf}</p>
+  {qualifier && <p class="stat-block__qualifier">Calificador: {qualifier}</p>}
+</article>

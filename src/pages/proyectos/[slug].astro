@@ -1,5 +1,7 @@
 ---
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import PedagogicalCase from '../../components/content/PedagogicalCase.astro';
+import ProjectHero from '../../components/content/ProjectHero.astro';
 import ProjectNavigation from '../../components/navigation/ProjectNavigation.astro';
 import { projectRoutes, type ProjectRoute } from '../../data/routes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -29,20 +31,20 @@ const { project, previous, next } = Astro.props;
   description="Ficha temporal creada para validar navegación y estructura, sin contenido profesional real."
 >
   <div class="container route-page">
-    <Breadcrumbs
-      items={[
-        { label: 'Inicio', href: '/' },
-        { label: 'Proyectos', href: '/proyectos/' },
-        { label: project.title },
-      ]}
-    />
-
-    <header class="page-header flow">
-      <p class="eyebrow">Ficha temporal · No publicable</p>
-      <h1>{project.title}</h1>
-      <p class="page-lead">{project.summary}</p>
-      <a href="/proyectos/">Volver al índice de proyectos</a>
-    </header>
+    <ProjectHero
+      title={project.title}
+      description={project.summary}
+      metadata={[{ label: 'Estado editorial', value: 'Marcador temporal' }]}
+    >
+      <Breadcrumbs
+        slot="breadcrumbs"
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Proyectos', href: '/proyectos/' },
+          { label: project.title },
+        ]}
+      />
+    </ProjectHero>
 
     {project.anchors ? (
       <>
@@ -57,12 +59,16 @@ const { project, previous, next } = Astro.props;
 
         <div class="anchored-sections">
           {project.anchors.map((anchor) => (
-            <section class="route-section anchored-section flow" id={anchor.id} aria-labelledby={`${anchor.id}-title`}>
-              <h2 id={`${anchor.id}-title`}>{anchor.title}</h2>
-              <p>Caso pedagógico en preparación.</p>
-              <p>Contenido editorial pendiente de aprobación. Evidencias no incorporadas en esta fase.</p>
-              <a class="anchor-copy" href={`#${anchor.id}`}>Enlace a esta sección</a>
-            </section>
+            <PedagogicalCase
+              id={anchor.id}
+              title={anchor.title}
+              summary="Caso pedagógico en preparación. Contenido editorial pendiente de aprobación."
+              problem="Descripción temporal pendiente de revisión."
+              role="Información temporal no incorporada."
+              actions={['Acción temporal en preparación.']}
+              results={['Resultado pendiente de aprobación.']}
+              evidenceLabels={['Evidencia no incorporada en esta fase.']}
+            />
           ))}
         </div>
       </>

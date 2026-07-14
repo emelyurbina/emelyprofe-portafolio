@@ -28,3 +28,9 @@ página temporal.
 Las nuevas rutas utilizan exclusivamente marcadores neutros. No se incorporaron imágenes, evidencias,
 certificados, documentos ni datos de estudiantes. El nombre, correo y LinkedIn siguen siendo los únicos
 datos expresamente autorizados.
+
+## Fase 5
+
+Los componentes editoriales reciben únicamente datos públicos ya filtrados. No deben recibir ni mostrar
+fuentes privadas, permisos, identificadores de trazabilidad o notas internas. En esta fase no incorporan
+imágenes, certificados ni documentos.

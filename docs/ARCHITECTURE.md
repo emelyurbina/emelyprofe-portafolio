@@ -26,3 +26,9 @@ La cuarta fase incorporó el mapa estático de rutas, navegación global con enl
 índice temporales, cuatro fichas de proyecto neutras, Sobre mí, Contacto y una página 404. Las fichas
 usan breadcrumbs y navegación anterior/siguiente. El primer eje incluye tres anclas estables. Todo el
 contenido sigue marcado como temporal, sin datos editoriales reales y sin JavaScript cliente.
+
+## Fase 5
+
+La quinta fase incorporó once componentes editoriales reutilizables con contratos de props públicas.
+Los componentes no aceptan trazabilidad interna y se integraron temporalmente en portada, índice,
+fichas y contacto mediante marcadores neutros. No se implementaron imágenes, galerías ni activos.

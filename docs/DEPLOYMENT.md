@@ -15,3 +15,8 @@ del sistema visual no autoriza ninguna publicación.
 
 La arquitectura multipágina existe únicamente como build estático local. El sitio continúa sin
 Cloudflare Pages, sin conexión del subdominio y sin despliegue autorizado.
+
+## Estado después de la Fase 5
+
+Los componentes editoriales solo forman parte del build local. El sitio continúa sin Cloudflare Pages,
+sin conexión del subdominio y sin despliegue autorizado.

@@ -1,0 +1,19 @@
+---
+interface Props {
+  yearLabel: string;
+  title: string;
+  description?: string;
+  officialNameConfirmed: boolean;
+}
+
+const { yearLabel, title, description, officialNameConfirmed } = Astro.props;
+---
+
+<article class="card recognition-card flow">
+  <p class="eyebrow">{yearLabel}</p>
+  <h3>{title}</h3>
+  {description && <p>{description}</p>}
+  <p class="component-status">
+    Denominación oficial: {officialNameConfirmed ? 'confirmada' : 'pendiente de confirmación'}
+  </p>
+</article>
