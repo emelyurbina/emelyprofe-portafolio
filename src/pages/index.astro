@@ -1,20 +1,70 @@
 ---
-const title = 'Base técnica del portafolio';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="es-CL">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <header></header>
-    <main>
-      <h1>Base técnica del portafolio en preparación.</h1>
-    </main>
-    <footer></footer>
-  </body>
-</html>
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="hero__panel">
+        <div class="hero__content flow">
+          <p class="eyebrow">Estructura visual inicial</p>
+          <h1>Base técnica del portafolio en preparación.</h1>
+          <p class="hero__lead">
+            Este sitio todavía no contiene textos profesionales, fotografías ni evidencias. La estructura
+            visual inicial se está preparando antes de integrar contenidos aprobados.
+          </p>
+          <div class="button-row">
+            <a class="button button--primary" href="#proyectos">Conocer esta etapa</a>
+            <a class="button button--secondary" href="https://emelyprofe.cl">Visitar emelyprofe.cl</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyectos" aria-labelledby="preparacion-title">
+    <div class="container">
+      <div class="section-heading flow">
+        <p class="eyebrow">Preparación</p>
+        <h2 id="preparacion-title">Una base cuidada antes de incorporar contenidos</h2>
+        <p>Esta etapa organiza criterios globales sin adelantar proyectos ni información definitiva.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card flow">
+          <span class="card__number" aria-hidden="true">01</span>
+          <h3>Identidad visual</h3>
+          <p>Colores, tipografías y ritmos comunes preparan una experiencia coherente.</p>
+        </article>
+
+        <article class="card flow">
+          <span class="card__number" aria-hidden="true">02</span>
+          <h3>Accesibilidad</h3>
+          <p>Contraste, foco visible y navegación semántica forman parte de la estructura inicial.</p>
+        </article>
+
+        <article class="card flow">
+          <span class="card__number" aria-hidden="true">03</span>
+          <h3>Privacidad</h3>
+          <p>La base se construye sin imágenes, documentos, evidencias ni contenidos profesionales.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto" aria-labelledby="contacto-title">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="flow" style="--flow-space: var(--space-3)">
+          <p class="eyebrow">Contacto temporal</p>
+          <h2 id="contacto-title">Canales confirmados</h2>
+          <p>Estos enlaces permiten mantener el contacto mientras el portafolio continúa en preparación.</p>
+        </div>
+        <ul class="contact-links">
+          <li><a href="mailto:emelyprofe2026@gmail.com">emelyprofe2026@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/emely-docente">Perfil de LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

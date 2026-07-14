@@ -1,0 +1,10 @@
+---
+interface Props {
+  targetId?: string;
+  label?: string;
+}
+
+const { targetId = 'contenido-principal', label = 'Saltar al contenido principal' } = Astro.props;
+---
+
+<a class="skip-link" href={`#${targetId}`}>{label}</a>

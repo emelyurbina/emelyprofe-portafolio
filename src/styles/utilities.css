@@ -1,0 +1,30 @@
+.container {
+  width: min(100% - (2 * var(--page-gutter)), var(--content-max));
+  margin-inline: auto;
+}
+
+.container--header {
+  max-width: var(--header-max);
+}
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, var(--space-4));
+}
+
+.eyebrow {
+  color: var(--color-gold-700);
+  font-size: var(--text-sm);
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.section {
+  padding-block: var(--space-16);
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: var(--space-20);
+  }
+}
