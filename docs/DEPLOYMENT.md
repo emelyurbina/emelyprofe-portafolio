@@ -10,3 +10,8 @@
 
 El sitio continúa sin Cloudflare Pages, sin conexión del subdominio y sin despliegue. La incorporación
 del sistema visual no autoriza ninguna publicación.
+
+## Estado después de la Fase 4
+
+La arquitectura multipágina existe únicamente como build estático local. El sitio continúa sin
+Cloudflare Pages, sin conexión del subdominio y sin despliegue autorizado.

@@ -1,0 +1,38 @@
+---
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import { projectRoutes } from '../../data/routes';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Proyectos en preparación · Portafolio"
+  description="Índice temporal de rutas de proyectos, todavía sin contenido editorial real."
+>
+  <div class="container route-page">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Proyectos' }]} />
+
+    <header class="page-header flow">
+      <p class="eyebrow">Índice temporal</p>
+      <h1>Proyectos en preparación</h1>
+      <p class="page-lead">
+        Estas rutas permiten validar la arquitectura multipágina. Las fichas se completarán después de
+        una revisión editorial y de privacidad.
+      </p>
+    </header>
+
+    <section class="route-section" aria-labelledby="fichas-title">
+      <h2 id="fichas-title">Fichas temporales disponibles</h2>
+      <div class="card-grid card-grid--routes">
+        {projectRoutes.map((project, index) => (
+          <article class="card route-card flow">
+            <span class="card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
+            <a class="route-card__link" href={project.href}>Visitar ruta temporal</a>
+          </article>
+        ))}
+      </div>
+      <p class="notice">Aviso: estas fichas no contienen todavía textos profesionales ni evidencias.</p>
+    </section>
+  </div>
+</BaseLayout>

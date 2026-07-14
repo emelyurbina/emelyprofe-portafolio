@@ -1,0 +1,26 @@
+---
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contacto · Portafolio en preparación"
+  description="Canales de contacto confirmados mientras el portafolio continúa en preparación."
+>
+  <div class="container route-page route-page--narrow">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Contacto' }]} />
+    <header class="page-header flow">
+      <p class="eyebrow">Sitio en preparación</p>
+      <h1>Contacto</h1>
+      <p class="page-lead">Estos son los únicos canales incorporados en esta fase.</p>
+    </header>
+    <section class="route-section flow" aria-labelledby="canales-title">
+      <h2 id="canales-title">Canales confirmados</h2>
+      <ul class="standalone-links">
+        <li><a href="mailto:emelyprofe2026@gmail.com">Escribir a emelyprofe2026@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/emely-docente">Visitar el perfil de LinkedIn</a></li>
+      </ul>
+      <p>No hay formulario, teléfono, dirección ni currículum descargable.</p>
+    </section>
+  </div>
+</BaseLayout>

@@ -19,3 +19,10 @@ La tercera fase incorporó el modelo de contenido tipado, las colecciones vacía
 `profile`, esquemas y validadores, utilidades de vista pública y una base de pruebas unitarias. La vista
 pública elimina la trazabilidad interna antes de entregar datos a futuros componentes. No se añadió
 contenido editorial real ni se crearon rutas nuevas.
+
+## Fase 4
+
+La cuarta fase incorporó el mapa estático de rutas, navegación global con enlaces reales, portada e
+índice temporales, cuatro fichas de proyecto neutras, Sobre mí, Contacto y una página 404. Las fichas
+usan breadcrumbs y navegación anterior/siguiente. El primer eje incluye tres anclas estables. Todo el
+contenido sigue marcado como temporal, sin datos editoriales reales y sin JavaScript cliente.

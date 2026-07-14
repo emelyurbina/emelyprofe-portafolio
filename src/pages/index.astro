@@ -1,64 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { projectRoutes } from '../data/routes';
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="Portafolio en preparación · Émely Urbina"
+  description="Portada temporal para validar la arquitectura de rutas del portafolio."
+>
   <section class="hero">
     <div class="container">
       <div class="hero__panel">
         <div class="hero__content flow">
-          <p class="eyebrow">Estructura visual inicial</p>
-          <h1>Base técnica del portafolio en preparación.</h1>
+          <p class="eyebrow">Arquitectura multipágina temporal</p>
+          <h1>Portafolio en preparación.</h1>
           <p class="hero__lead">
-            Este sitio todavía no contiene textos profesionales, fotografías ni evidencias. La estructura
-            visual inicial se está preparando antes de integrar contenidos aprobados.
+            No se han incorporado todavía textos profesionales, proyectos redactados ni evidencias. Esta
+            portada permite comprobar la navegación antes de integrar contenido aprobado.
           </p>
           <div class="button-row">
-            <a class="button button--primary" href="#proyectos">Conocer esta etapa</a>
-            <a class="button button--secondary" href="https://emelyprofe.cl">Visitar emelyprofe.cl</a>
+            <a class="button button--primary" href="/proyectos/">Explorar rutas de proyectos</a>
+            <a class="button button--secondary" href="/contacto/">Ver contacto</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="proyectos" aria-labelledby="preparacion-title">
+  <section class="section" aria-labelledby="ejes-title">
     <div class="container">
       <div class="section-heading flow">
-        <p class="eyebrow">Preparación</p>
-        <h2 id="preparacion-title">Una base cuidada antes de incorporar contenidos</h2>
-        <p>Esta etapa organiza criterios globales sin adelantar proyectos ni información definitiva.</p>
+        <p class="eyebrow">Rutas habilitadas</p>
+        <h2 id="ejes-title">Cuatro ejes con contenido temporal</h2>
+        <p>Las fichas están disponibles solo para validar su estructura, sus enlaces y su orden.</p>
       </div>
 
-      <div class="card-grid">
-        <article class="card flow">
-          <span class="card__number" aria-hidden="true">01</span>
-          <h3>Identidad visual</h3>
-          <p>Colores, tipografías y ritmos comunes preparan una experiencia coherente.</p>
-        </article>
-
-        <article class="card flow">
-          <span class="card__number" aria-hidden="true">02</span>
-          <h3>Accesibilidad</h3>
-          <p>Contraste, foco visible y navegación semántica forman parte de la estructura inicial.</p>
-        </article>
-
-        <article class="card flow">
-          <span class="card__number" aria-hidden="true">03</span>
-          <h3>Privacidad</h3>
-          <p>La base se construye sin imágenes, documentos, evidencias ni contenidos profesionales.</p>
-        </article>
+      <div class="card-grid card-grid--routes">
+        {projectRoutes.map((project, index) => (
+          <article class="card route-card flow">
+            <span class="card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{project.title}</h3>
+            <p>Contenido en preparación. Esta ficha será completada en una fase posterior.</p>
+            <a class="route-card__link" href={project.href}>Abrir ficha temporal</a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="contacto" aria-labelledby="contacto-title">
+  <section class="section section--tinted" aria-labelledby="integracion-title">
+    <div class="container section-heading flow">
+      <p class="eyebrow">Próxima integración</p>
+      <h2 id="integracion-title">El contenido real permanece fuera de esta fase</h2>
+      <p>
+        Los textos, imágenes y evidencias se incorporarán únicamente después de su revisión editorial y
+        de privacidad. Esta versión contiene marcadores técnicos no publicables.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contacto-portada-title">
     <div class="container">
       <div class="contact-panel">
         <div class="flow" style="--flow-space: var(--space-3)">
-          <p class="eyebrow">Contacto temporal</p>
-          <h2 id="contacto-title">Canales confirmados</h2>
-          <p>Estos enlaces permiten mantener el contacto mientras el portafolio continúa en preparación.</p>
+          <p class="eyebrow">Contacto básico</p>
+          <h2 id="contacto-portada-title">Canales confirmados</h2>
+          <p>El sitio continúa en preparación.</p>
         </div>
         <ul class="contact-links">
           <li><a href="mailto:emelyprofe2026@gmail.com">emelyprofe2026@gmail.com</a></li>

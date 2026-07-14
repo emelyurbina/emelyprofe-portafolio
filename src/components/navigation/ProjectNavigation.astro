@@ -1,0 +1,18 @@
+---
+import type { ProjectRoute } from '../../data/routes';
+
+interface Props {
+  previous?: ProjectRoute;
+  next?: ProjectRoute;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav class="project-navigation" aria-label="Navegación entre fichas temporales">
+  <a class="project-navigation__all" href="/proyectos/">Ver todos los proyectos</a>
+  <div class="project-navigation__adjacent">
+    {previous ? <a href={previous.href}>← Anterior: {previous.title}</a> : <span></span>}
+    {next ? <a href={next.href}>Siguiente: {next.title} →</a> : <span></span>}
+  </div>
+</nav>

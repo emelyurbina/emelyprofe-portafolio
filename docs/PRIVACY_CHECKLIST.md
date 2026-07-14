@@ -22,3 +22,9 @@ página temporal.
 - Los originales permanecen fuera del repositorio.
 - Está prohibido incorporar certificados o documentos sensibles.
 - Ninguna imagen real se incorporó durante esta fase.
+
+## Fase 4
+
+Las nuevas rutas utilizan exclusivamente marcadores neutros. No se incorporaron imágenes, evidencias,
+certificados, documentos ni datos de estudiantes. El nombre, correo y LinkedIn siguen siendo los únicos
+datos expresamente autorizados.

@@ -34,7 +34,7 @@ const {
   </head>
   <body>
     <SkipLink />
-    <Header />
+    <Header currentPath={Astro.url.pathname} />
     <main id="contenido-principal" tabindex="-1">
       <slot />
     </main>

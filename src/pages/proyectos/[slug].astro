@@ -1,0 +1,79 @@
+---
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import ProjectNavigation from '../../components/navigation/ProjectNavigation.astro';
+import { projectRoutes, type ProjectRoute } from '../../data/routes';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  project: ProjectRoute;
+  previous?: ProjectRoute;
+  next?: ProjectRoute;
+}
+
+export function getStaticPaths() {
+  return projectRoutes.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      previous: projectRoutes[index - 1],
+      next: projectRoutes[index + 1],
+    },
+  }));
+}
+
+const { project, previous, next } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} · Contenido en preparación`}
+  description="Ficha temporal creada para validar navegación y estructura, sin contenido profesional real."
+>
+  <div class="container route-page">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Proyectos', href: '/proyectos/' },
+        { label: project.title },
+      ]}
+    />
+
+    <header class="page-header flow">
+      <p class="eyebrow">Ficha temporal · No publicable</p>
+      <h1>{project.title}</h1>
+      <p class="page-lead">{project.summary}</p>
+      <a href="/proyectos/">Volver al índice de proyectos</a>
+    </header>
+
+    {project.anchors ? (
+      <>
+        <nav class="anchor-navigation" aria-label="Secciones temporales del primer eje">
+          <p>En esta página</p>
+          <ol>
+            {project.anchors.map((anchor) => (
+              <li><a href={`#${anchor.id}`}>{anchor.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+
+        <div class="anchored-sections">
+          {project.anchors.map((anchor) => (
+            <section class="route-section anchored-section flow" id={anchor.id} aria-labelledby={`${anchor.id}-title`}>
+              <h2 id={`${anchor.id}-title`}>{anchor.title}</h2>
+              <p>Caso pedagógico en preparación.</p>
+              <p>Contenido editorial pendiente de aprobación. Evidencias no incorporadas en esta fase.</p>
+              <a class="anchor-copy" href={`#${anchor.id}`}>Enlace a esta sección</a>
+            </section>
+          ))}
+        </div>
+      </>
+    ) : (
+      <section class="route-section flow" aria-labelledby="estructura-title">
+        <h2 id="estructura-title">Estructura de la ficha</h2>
+        <p>Contenido en preparación. Esta sección será completada en una fase posterior.</p>
+        <p>No se han incorporado todavía textos profesionales ni evidencias.</p>
+      </section>
+    )}
+
+    <ProjectNavigation previous={previous} next={next} />
+  </div>
+</BaseLayout>

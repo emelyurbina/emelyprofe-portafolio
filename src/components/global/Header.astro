@@ -1,3 +1,22 @@
+---
+import { primaryNavigation } from '../../data/routes';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const isCurrent = (href: string) => {
+  if (href.startsWith('http')) return false;
+  if (href === '/proyectos/simuladores/') return currentPath === href;
+  if (href === '/proyectos/') {
+    return currentPath.startsWith('/proyectos/') && currentPath !== '/proyectos/simuladores/';
+  }
+  return currentPath === href;
+};
+---
+
 <header class="site-header">
   <div class="container container--header site-header__inner">
     <a class="site-brand" href="/" aria-label="Ir al inicio del portafolio">
@@ -6,10 +25,11 @@
 
     <nav class="site-nav" aria-label="Navegación principal">
       <ul class="site-nav__list">
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/#proyectos">Preparación</a></li>
-        <li><a href="/#contacto">Contacto</a></li>
-        <li><a href="https://emelyprofe.cl">emelyprofe.cl</a></li>
+        {primaryNavigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>

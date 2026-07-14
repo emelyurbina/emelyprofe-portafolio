@@ -1,0 +1,23 @@
+---
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Sobre mí en preparación · Portafolio"
+  description="Ruta temporal del perfil, todavía sin información profesional definitiva."
+>
+  <div class="container route-page route-page--narrow">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Sobre mí' }]} />
+    <header class="page-header flow">
+      <p class="eyebrow">Ruta temporal</p>
+      <h1>Sobre mí</h1>
+      <p class="page-lead">Perfil profesional en preparación.</p>
+    </header>
+    <section class="route-section flow" aria-labelledby="revision-title">
+      <h2 id="revision-title">Información pendiente de revisión</h2>
+      <p>La información será integrada después de su revisión editorial.</p>
+      <p>Esta página no contiene todavía biografía, cargos, formación ni experiencia.</p>
+    </section>
+  </div>
+</BaseLayout>
